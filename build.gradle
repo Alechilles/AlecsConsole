@@ -74,7 +74,7 @@ tasks.named('jar') {
 }
 
 tasks.named('shadowJar') {
-    archiveFileName = "Alec's Console v${project.version}.jar"
+    archiveFileName = "Alecs-Console-v${project.version}.jar"
     archiveClassifier = ''
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
