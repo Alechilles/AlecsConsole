@@ -5,14 +5,15 @@ import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import sun.misc.Unsafe;
 
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.time.Duration;
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -30,7 +31,7 @@ class ConsolePageHistoricalTest {
         LogFileCatalog catalog = new LogFileCatalog(logs, null);
         ConsolePageManager manager = new ConsolePageManager(
                 new LiveLogStore(100), new AlecsConsoleConfig(), catalog);
-        PlayerRef player = new PlayerRef(null, UUID.randomUUID(), "test", "en-US", null, null);
+        PlayerRef player = detachedPlayer();
         ConsolePage page = new ConsolePage(player, manager, new LiveLogStore(100),
                 new AlecsConsoleConfig(), catalog.refresh());
 
@@ -64,7 +65,7 @@ class ConsolePageHistoricalTest {
                 .findFirst().orElseThrow().id();
         ConsolePageManager manager = new ConsolePageManager(
                 new LiveLogStore(100), new AlecsConsoleConfig(), catalog);
-        PlayerRef player = new PlayerRef(null, UUID.randomUUID(), "test", "en-US", null, null);
+        PlayerRef player = detachedPlayer();
         ConsolePage page = new ConsolePage(player, manager, new LiveLogStore(100),
                 new AlecsConsoleConfig(), options);
 
@@ -80,6 +81,13 @@ class ConsolePageHistoricalTest {
         } finally {
             manager.close();
         }
+    }
+
+    /** A player with no entity. The real constructor needs a running server on Hytale 0.8. */
+    private static PlayerRef detachedPlayer() throws Exception {
+        Field unsafeField = Unsafe.class.getDeclaredField("theUnsafe");
+        unsafeField.setAccessible(true);
+        return (PlayerRef) ((Unsafe) unsafeField.get(null)).allocateInstance(PlayerRef.class);
     }
 
     private static boolean waitForMessage(ConsolePage page, String message, Duration timeout)
