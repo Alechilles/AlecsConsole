@@ -51,6 +51,6 @@ These settings control the retained live-entry limit, rows per page, live-search
 
 ## Compatibility
 
-- Hytale Server `>=0.5.0 <0.7.0`
+- Hytale Server 0.7 and 0.8 (`>=0.7.0 <0.9.0 || >=0.8.0-pre.1 <0.8.0`)
 
 The original feature set was inspired by `duke-darius/hytale-console`. Alec's Console is an independent, ground-up rebuild.

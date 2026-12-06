@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added Hytale Update 8 (`0.8`) support. One jar runs on Hytale `0.7` and `0.8`; Update 5 and Update 6 are no longer supported.
+
 ## 1.1.4 - Telemetry Upload Hotfix - 2026-10-22
 
 ### Fixed
