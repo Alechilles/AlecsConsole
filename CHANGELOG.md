@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 - Update 8 Support - 2026-12-08
 
 - Added Hytale Update 8 (`0.8`) support. One jar runs on Hytale `0.7` and `0.8`; Update 5 and Update 6 are no longer supported.
+- Updated the embedded Beacon telemetry runtime to 2.1.0, so telemetry also starts on Hytale `0.8`.
 
 ## 1.1.4 - Telemetry Upload Hotfix - 2026-10-22
 
