@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Updated the embedded Beacon telemetry runtime to 2.1.2, which no longer reports an error when it tries to add
+  the `/beacon` command while this mod is still starting or already shut down.
+
 ## 1.2.0 - Update 8 Support - 2026-12-08
 
 - Added Hytale Update 8 (`0.8`) support. One jar runs on Hytale `0.7` and `0.8`; Update 5 and Update 6 are no longer supported.
